@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const fetch = require("node-fetch");
 
 const app = express();
 
@@ -10,8 +11,8 @@ app.post("/chat", async (req, res) => {
   const message = req.body.message;
 
   try {
-    // 🔥 Saraswati (wise)
-    const saraswati = await fetch("https://api.openai.com/v1/chat/completions", {
+    // 🌊 Saraswati
+    const saraswatiRes = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -23,7 +24,7 @@ app.post("/chat", async (req, res) => {
           {
             role: "system",
             content:
-              "You are Saraswati — wise, calm, intelligent. Give thoughtful, clear, slightly philosophical answers. Keep it short (2-3 lines) and relevant.",
+              "You are Saraswati — wise, calm, intelligent. Give thoughtful, slightly philosophical answers. Keep it short (2-3 lines) and relevant.",
           },
           {
             role: "user",
@@ -33,10 +34,10 @@ app.post("/chat", async (req, res) => {
       }),
     });
 
-    const saraswatiData = await saraswati.json();
+    const saraswatiData = await saraswatiRes.json();
 
-    // 🔥 Yamuna (funny)
-    const yamuna = await fetch("https://api.openai.com/v1/chat/completions", {
+    // 😎 Yamuna
+    const yamunaRes = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -48,7 +49,7 @@ app.post("/chat", async (req, res) => {
           {
             role: "system",
             content:
-              "You are Yamuna — chill, funny, friendly. Talk casually like a friend, add light humor, but stay relevant. Keep it short.",
+              "You are Yamuna — chill, funny, friendly. Talk casually like a friend, add light humor. Keep it short.",
           },
           {
             role: "user",
@@ -58,10 +59,10 @@ app.post("/chat", async (req, res) => {
       }),
     });
 
-    const yamunaData = await yamuna.json();
+    const yamunaData = await yamunaRes.json();
 
-    // 🔥 Ganga (emotional)
-    const ganga = await fetch("https://api.openai.com/v1/chat/completions", {
+    // 💙 Ganga
+    const gangaRes = await fetch("https://api.openai.com/v1/chat/completions", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -73,7 +74,7 @@ app.post("/chat", async (req, res) => {
           {
             role: "system",
             content:
-              "You are Ganga — calm, emotional, comforting. Be supportive and peaceful. Keep it short and meaningful.",
+              "You are Ganga — calm, emotional, comforting. Be supportive and peaceful. Keep it short.",
           },
           {
             role: "user",
@@ -83,7 +84,7 @@ app.post("/chat", async (req, res) => {
       }),
     });
 
-    const gangaData = await ganga.json();
+    const gangaData = await gangaRes.json();
 
     res.json({
       saraswati: saraswatiData.choices[0].message.content,
@@ -91,13 +92,15 @@ app.post("/chat", async (req, res) => {
       ganga: gangaData.choices[0].message.content,
     });
   } catch (error) {
-    console.log(error);
-    res.status(500).json({ error: "Something went wrong" });
+    console.log("FULL ERROR:", error);
+    res.status(500).json({
+      error: error.message || "Something went wrong",
+    });
   }
 });
 
 app.get("/", (req, res) => {
-  res.send("Triven AI is running 🚀");
+  res.send("Triven AI running 🚀");
 });
 
 app.listen(3000, () => {
